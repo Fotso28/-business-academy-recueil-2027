@@ -195,38 +195,33 @@
     var count = viewer.querySelector('[data-count]');
     var total = pages.length;
 
-    var perView = function () { return window.matchMedia('(min-width: 900px)').matches ? 2 : 1; };
-    var currentIndex = function () {
-      var best = 0, bestDist = Infinity;
-      var origin = track_.getBoundingClientRect().left;
-      pages.forEach(function (p, i) {
-        var d = Math.abs(p.getBoundingClientRect().left - origin - parseFloat(getComputedStyle(track_).paddingLeft) );
-        if (d < bestDist) { bestDist = d; best = i; }
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var twoUp = function () { return window.matchMedia('(min-width: 900px)').matches; };
+    var maxScroll = function () { return track_.scrollWidth - track_.clientWidth; };
+    var visiblePages = function () {
+      var cs = getComputedStyle(track_);
+      var r = track_.getBoundingClientRect();
+      var left = r.left + parseFloat(cs.paddingLeft) - 4;
+      var right = r.right - parseFloat(cs.paddingRight) + 4;
+      if (!twoUp()) { left = r.left; right = r.right; }
+      var vis = [];
+      pages.forEach(function (pg, i) {
+        var pr = pg.getBoundingClientRect();
+        var overlap = Math.min(pr.right, right) - Math.max(pr.left, left);
+        if (overlap > pr.width * 0.6) vis.push(i);
       });
-      return best;
+      return vis.length ? vis : [0];
     };
     var update = function () {
-      var i = currentIndex();
-      var n = perView();
-      if (n === 2) {
-        var a = i - (i % 2);
-        count.textContent = 'Pages ' + (a + 1) + '–' + Math.min(a + 2, total) + ' sur ' + total;
-        prev.disabled = a <= 0;
-        next.disabled = a + 2 >= total;
-      } else {
-        count.textContent = 'Page ' + (i + 1) + ' sur ' + total;
-        prev.disabled = i <= 0;
-        next.disabled = i >= total - 1;
-      }
+      var vis = visiblePages();
+      var a = vis[0] + 1, b = vis[vis.length - 1] + 1;
+      count.textContent = (a === b ? 'Page ' + a : 'Pages ' + a + '–' + b) + ' sur ' + total;
+      prev.disabled = track_.scrollLeft <= 2;
+      next.disabled = track_.scrollLeft >= maxScroll() - 2;
     };
     var go = function (dir) {
-      var n = perView();
-      var i = currentIndex();
-      var target = n === 2 ? Math.max(0, Math.min(total - 2, i - (i % 2) + dir * 2)) : Math.max(0, Math.min(total - 1, i + dir));
-      var page = pages[target];
-      var delta = page.getBoundingClientRect().left - track_.getBoundingClientRect().left - parseFloat(getComputedStyle(track_).paddingLeft);
-      if (n === 1) delta -= (track_.clientWidth - page.offsetWidth) / 2 - parseFloat(getComputedStyle(track_).paddingLeft);
-      track_.scrollBy({ left: delta, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      var step = pages[0].getBoundingClientRect().width + parseFloat(getComputedStyle(track_).columnGap || 0);
+      track_.scrollBy({ left: dir * step * (twoUp() ? 2 : 1), behavior: reduce.matches ? 'auto' : 'smooth' });
     };
     prev.addEventListener('click', function () { go(-1); });
     next.addEventListener('click', function () { go(1); });

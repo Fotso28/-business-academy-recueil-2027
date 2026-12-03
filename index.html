@@ -166,7 +166,7 @@ ul,ol{padding:0;list-style:none}
 
 /* fiches (real programmes) */
 .fiches{display:grid;gap:1.25rem}
-@media (min-width:900px){.fiches{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem}}
+@media (min-width:1000px){.fiches{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem}}
 .fiche{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:4px 4px 8px 8px;padding:1.4rem 1.3rem 1.25rem;display:flex;flex-direction:column}
 .fiche__meta{display:flex;flex-wrap:wrap;gap:.4rem .5rem;font-size:.82rem;font-weight:600}
 .fiche__meta span{padding:.22rem .55rem;border-radius:4px;background:#E8EEF7;color:var(--navy)}
@@ -428,7 +428,7 @@ ul,ol{padding:0;list-style:none}
   <div class="wrap">
     <div class="section__head">
       <h2 class="h2" id="exemples-title">Ces opportunités existent réellement. Voici quelques exemples.</h2>
-      <p class="lede">Quatre fiches parmi les 66 du recueil, résumées ici avec le lien vers leur source officielle.</p>
+      <p class="lede">Trois fiches parmi les 66 du recueil, résumées ici avec le lien vers leur source officielle.</p>
     </div>
 
     <div class="fiches">
@@ -466,18 +466,6 @@ ul,ol{padding:0;list-style:none}
           <div><dt>Calendrier</dt><dd>Clôture le 21&nbsp;janvier 2027 à 23&nbsp;h&nbsp;59, heure de Genève.</dd></div>
         </dl>
         <p class="fiche__foot"><span class="fiche__page">Fiche page&nbsp;29 du recueil</span><a href="https://careers.cern/summer" target="_blank" rel="noopener">Source officielle</a></p>
-      </article>
-
-      <article class="fiche">
-        <p class="fiche__meta"><span>Côte d’Ivoire</span><span>Carrière</span></p>
-        <h3>Young Professionals Program</h3>
-        <p class="fiche__org">Banque africaine de développement (BAD), Abidjan</p>
-        <dl>
-          <div><dt>Profils recherchés</dt><dd>Ressortissants d’un pays membre de la Banque, dont le Cameroun. 32&nbsp;ans au plus, master pertinent, au moins trois ans d’expérience professionnelle, dont une expérience pratique en Afrique ou dans un pays en développement.</dd></div>
-          <div><dt>Ce que prévoit le programme</dt><dd>Un parcours salarié de trois ans au sein de la Banque, avec des rotations entre plusieurs départements. Salaire et avantages selon l’offre.</dd></div>
-          <div><dt>Calendrier</dt><dd>Recrutement par campagnes. La dernière a fermé le 30&nbsp;novembre 2025&nbsp;; la prochaine reste à annoncer.</dd></div>
-        </dl>
-        <p class="fiche__foot"><span class="fiche__page">Fiche page&nbsp;94 du recueil</span><a href="https://www.afdb.org/en/careers/young-professionals-program-ypp/eligibility-requirements" target="_blank" rel="noopener">Source officielle</a></p>
       </article>
     </div>
 
@@ -523,22 +511,20 @@ ul,ol{padding:0;list-style:none}
   <div class="wrap">
     <div class="section__head">
       <h2 class="h2" id="apercu-title">Découvre ce que tu vas retrouver à l’intérieur.</h2>
-      <p class="lede">Huit pages extraites telles quelles du recueil, sur 169. Fais défiler pour feuilleter.</p>
+      <p class="lede">Six pages extraites telles quelles du recueil, sur 169. Fais défiler pour feuilleter.</p>
     </div>
     <div class="viewer" data-viewer>
       <div class="viewer__track" tabindex="0" role="region" aria-label="Pages du recueil, défilement horizontal">
         <figure class="viewer__page"><div class="viewer__sheet"><img src="assets/img/page-001.webp" width="820" height="1160" loading="lazy" decoding="async" alt="Page 1 : couverture du recueil"></div><figcaption><b>La couverture</b>Page 1</figcaption></figure>
-        <figure class="viewer__page"><div class="viewer__sheet"><img src="assets/img/page-002.webp" width="820" height="1160" loading="lazy" decoding="async" alt="Page 2 : tableau de la liste complète des opportunités, section Europe"></div><figcaption><b>La liste complète, avec le type de financement et le statut</b>Page 2</figcaption></figure>
         <figure class="viewer__page"><div class="viewer__sheet"><img src="assets/img/page-074.webp" width="820" height="1160" loading="lazy" decoding="async" alt="Page 74 : fiche Türkiye Scholarships"></div><figcaption><b>Une fiche bourse : Türkiye Scholarships</b>Page 74</figcaption></figure>
         <figure class="viewer__page"><div class="viewer__sheet"><img src="assets/img/page-029.webp" width="820" height="1160" loading="lazy" decoding="async" alt="Page 29 : fiche CERN Summer Student Programme"></div><figcaption><b>Une fiche stage : CERN Summer Student</b>Page 29</figcaption></figure>
         <figure class="viewer__page"><div class="viewer__sheet"><img src="assets/img/page-112.webp" width="820" height="1160" loading="lazy" decoding="async" alt="Page 112 : fiche bourses de recherche de l’Université de Melbourne"></div><figcaption><b>Une fiche recherche : Université de Melbourne</b>Page 112</figcaption></figure>
         <figure class="viewer__page"><div class="viewer__sheet"><img src="assets/img/page-059.webp" width="820" height="1160" loading="lazy" decoding="async" alt="Page 59 : préparer sa candidature au programme Perimeter Scholars International"></div><figcaption><b>La suite d’une fiche : démarches et pièces à réunir</b>Page 59</figcaption></figure>
         <figure class="viewer__page"><div class="viewer__sheet"><img src="assets/img/page-013.webp" width="820" height="1160" loading="lazy" decoding="async" alt="Page 13 : éligibilité et calendrier"></div><figcaption><b>Comprendre l’éligibilité et le calendrier</b>Page 13</figcaption></figure>
-        <figure class="viewer__page"><div class="viewer__sheet"><img src="assets/img/page-147.webp" width="820" height="1160" loading="lazy" decoding="async" alt="Page 147 : liste des sources officielles avec leurs liens"></div><figcaption><b>Les sources officielles et leurs liens</b>Page 147</figcaption></figure>
       </div>
       <div class="viewer__nav">
         <button class="viewer__btn" type="button" data-dir="-1" aria-label="Pages précédentes">Précédent</button>
-        <span class="viewer__count" aria-live="polite" data-count>Page 1 sur 8</span>
+        <span class="viewer__count" aria-live="polite" data-count>Page 1 sur 6</span>
         <button class="viewer__btn" type="button" data-dir="1" aria-label="Pages suivantes">Suivant</button>
       </div>
     </div>
@@ -586,21 +572,15 @@ ul,ol{padding:0;list-style:none}
       </div>
 
       <div class="index">
-        <h3>Quelques organismes présents dans le recueil</h3>
+        <h3>Les destinations du recueil</h3>
         <p class="index__intro">Gouvernements, universités et institutions internationales, classés par destination comme dans l’ouvrage.</p>
         <div class="index__grid">
-          <div class="continent"><h4>Europe <span>17 programmes</span></h4>
-            <ul><li>France Excellence Eiffel</li><li>DAAD (Allemagne)</li><li>ETH Zurich et EPFL</li><li>CERN</li><li>Fondation Alexander von Humboldt</li><li class="more">et 12 autres</li></ul></div>
-          <div class="continent"><h4>Amérique <span>15 programmes</span></h4>
-            <ul><li>Fulbright Cameroun</li><li>Banque mondiale et FMI</li><li>Perimeter Institute et Université de Waterloo</li><li>Université McGill</li><li>Yale, Stanford</li><li class="more">et 9 autres</li></ul></div>
-          <div class="continent"><h4>Asie <span>12 programmes</span></h4>
-            <ul><li>Türkiye Scholarships</li><li>MEXT (Japon)</li><li>Global Korea Scholarship</li><li>Schwarzman Scholars, Tsinghua</li><li>KAUST</li><li class="more">et 7 autres</li></ul></div>
-          <div class="continent"><h4>Afrique <span>10 programmes</span></h4>
-            <ul><li>Banque africaine de développement</li><li>Université panafricaine</li><li>Mandela Rhodes</li><li>AIMS Sénégal</li><li>Mastercard Foundation</li><li class="more">et 5 autres</li></ul></div>
-          <div class="continent"><h4>Océanie <span>4 programmes</span></h4>
-            <ul><li>Université de Melbourne</li><li>Université de Sydney</li><li>Université d’Auckland</li><li>Université Victoria de Wellington</li></ul></div>
-          <div class="continent"><h4>Plusieurs pays <span>8 programmes</span></h4>
-            <ul><li>Erasmus Mundus</li><li>HCR, OMS, FAO</li><li>Volontaires des Nations unies</li><li>Rotary Peace Fellowship</li><li class="more">et 2 autres</li></ul></div>
+          <div class="continent"><h4>Europe <span>17 programmes</span></h4><ul><li>France Excellence Eiffel</li><li class="more">et 16 autres</li></ul></div>
+          <div class="continent"><h4>Amérique <span>15 programmes</span></h4><ul><li>Fulbright Cameroun</li><li class="more">et 14 autres</li></ul></div>
+          <div class="continent"><h4>Asie <span>12 programmes</span></h4><ul><li>Türkiye Scholarships</li><li class="more">et 11 autres</li></ul></div>
+          <div class="continent"><h4>Afrique <span>10 programmes</span></h4><ul><li>Banque africaine de développement</li><li class="more">et 9 autres</li></ul></div>
+          <div class="continent"><h4>Océanie <span>4 programmes</span></h4><ul><li>Université de Melbourne</li><li class="more">et 3 autres</li></ul></div>
+          <div class="continent"><h4>Plusieurs pays <span>8 programmes</span></h4><ul><li>Erasmus Mundus</li><li class="more">et 7 autres</li></ul></div>
         </div>
         <div class="sources-note">
           <p>Chaque fiche renvoie à ses sources officielles, réunies en annexe du recueil et vérifiées le 29&nbsp;novembre 2026.</p>
