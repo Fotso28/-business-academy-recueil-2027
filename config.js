@@ -22,10 +22,10 @@ window.BA_CONFIG = {
      la vente. Désactivé par défaut pour garder le message exact. */
   APPEND_REF_TO_MESSAGE: false,
 
-  /* Meta Pixel : coller l'identifiant (chiffres uniquement). Vide = pixel désactivé.
+  /* Meta Pixel : un ou plusieurs identifiants séparés par une virgule. Vide = pixel désactivé.
      Événements envoyés : PageView (chargement), ViewContent (consultation de
      l'aperçu ou de l'offre), Contact (clic WhatsApp). Jamais de Purchase ici. */
-  META_PIXEL_ID: "1176398764942928",
+  META_PIXEL_ID: "1176398764942928,1678475877388504",
 
   /* Conversions API (plus tard) : URL d'un endpoint serveur qui recevra une copie
      de chaque événement (avec le même event_id pour la déduplication).

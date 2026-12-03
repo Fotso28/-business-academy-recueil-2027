@@ -76,8 +76,11 @@
   });
 
   /* ---------- Meta Pixel ---------- */
-  var pixelId = String(C.META_PIXEL_ID || '').trim();
-  var pixelOn = /^\d{6,20}$/.test(pixelId);
+  /* Un ou plusieurs Pixels : "123", "123,456" ou ["123", "456"]. */
+  var pixelIds = (Array.isArray(C.META_PIXEL_ID) ? C.META_PIXEL_ID : String(C.META_PIXEL_ID || '').split(/[\s,;]+/))
+    .map(function (id) { return String(id).trim(); })
+    .filter(function (id, i, all) { return /^\d{6,20}$/.test(id) && all.indexOf(id) === i; });
+  var pixelOn = pixelIds.length > 0;
 
   if (pixelOn) {
     /* Code de base Meta Pixel */
@@ -86,7 +89,7 @@
       if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = [];
       t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
     }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
-    window.fbq('init', pixelId);
+    pixelIds.forEach(function (id) { window.fbq('init', id); });
   }
 
   function eventId(name) {
