@@ -17,6 +17,13 @@ window.BA_CONFIG = {
     "J'ai découvert votre offre promotionnelle à 2 900 FCFA au lieu de 22 000 FCFA.\n\n" +
     "Pouvez-vous m'indiquer les modalités de paiement et de réception du recueil ?",
 
+  /* Message prérempli de la version anglaise (/en). */
+  WHATSAPP_MESSAGE_EN:
+    "Hello Business Academy! 👋\n\n" +
+    "I would like to order the collection “International Study and Work Opportunities – 2027 Edition”.\n\n" +
+    "I saw your special offer at 2,900 FCFA instead of 22,000 FCFA.\n\n" +
+    "Could you tell me how to pay and how I will receive the collection?",
+
   /* Ajoute au message une ligne « Réf. : source / campagne » quand le visiteur
      arrive avec des paramètres UTM. Utile pour savoir quelle publicité a amené
      la vente. Désactivé par défaut pour garder le message exact. */
@@ -36,6 +43,7 @@ window.BA_CONFIG = {
   PRODUCT: {
     id: "recueil-opportunites-2027",
     name: "Recueil des opportunités d'études et de travail à l'international – Édition 2027",
+    name_en: "International Study and Work Opportunities – 2027 Edition",
     price: 2900,
     currency: "XAF"
   },

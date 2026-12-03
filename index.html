@@ -3,11 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!--lang-detect-->
+<script>
+/* Langue : ?lang= dans l'URL, sinon choix enregistré, sinon langue du navigateur (fr ou en). */
+(function () {
+  var l = null;
+  var m = /[?&]lang=(fr|en)\b/i.exec(location.search);
+  if (m) l = m[1].toLowerCase();
+  if (!l) { try { l = localStorage.getItem('ba_lang'); } catch (e) {} }
+  if (l !== 'fr' && l !== 'en') {
+    l = 'fr';
+    var ls = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || 'fr'];
+    for (var i = 0; i < ls.length; i++) {
+      var c = String(ls[i]).slice(0, 2).toLowerCase();
+      if (c === 'fr' || c === 'en') { l = c; break; }
+    }
+  }
+  if (l === 'en') { window.__BA_REDIRECT = true; location.replace('/en' + location.search + location.hash); }
+})();
+</script>
+<!--/lang-detect-->
 <title>Recueil des opportunités d’études et de travail à l’international – Édition 2027 | Business Academy</title>
 <meta name="description" content="66 programmes de bourses, stages, recherche et carrières internationales accessibles aux candidats camerounais, réunis dans un seul recueil. Offre spéciale édition 2027 : 2 900 FCFA.">
 <meta name="theme-color" content="#0B2E59">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_GB">
 <meta property="og:site_name" content="Business Academy">
 <meta property="og:title" content="66 opportunités d’études et de travail à l’international pour les Camerounais – Édition 2027">
 <meta property="og:description" content="Bourses, stages, recherche et carrières : 66 programmes documentés, avec conditions d’éligibilité et sources officielles. 2 900 FCFA.">
@@ -17,15 +38,18 @@
 <meta property="og:url" content="https://business-academy-recueil-2027.vercel.app/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://business-academy-recueil-2027.vercel.app/">
+<link rel="alternate" hreflang="fr" href="https://business-academy-recueil-2027.vercel.app/">
+<link rel="alternate" hreflang="en" href="https://business-academy-recueil-2027.vercel.app/en">
+<link rel="alternate" hreflang="x-default" href="https://business-academy-recueil-2027.vercel.app/">
 <link rel="preconnect" href="https://connect.facebook.net">
-<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="assets/img/cover-540.webp" imagesrcset="assets/img/cover-540.webp 540w, assets/img/cover-900.webp 900w" imagesizes="(min-width: 960px) 340px, 44vw">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="/assets/img/cover-540.webp" imagesrcset="/assets/img/cover-540.webp 540w, /assets/img/cover-900.webp 900w" imagesizes="(min-width: 960px) 340px, 44vw">
 <style>
-@font-face{font-family:"Archivo";src:url(assets/fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
-@font-face{font-family:"Literata";src:url(assets/fonts/literata.woff2) format("woff2");font-weight:200 900;font-style:normal;font-display:swap}
-@font-face{font-family:"Literata";src:url(assets/fonts/literata-italic.woff2) format("woff2");font-weight:200 900;font-style:italic;font-display:swap}
+@font-face{font-family:"Archivo";src:url(/assets/fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:"Literata";src:url(/assets/fonts/literata.woff2) format("woff2");font-weight:200 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Literata";src:url(/assets/fonts/literata-italic.woff2) format("woff2");font-weight:200 900;font-style:italic;font-display:swap}
 
 :root{
   --cream:#FFF8DD;
@@ -83,8 +107,11 @@ ul,ol{padding:0;list-style:none}
 /* ---------- header ---------- */
 .site-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:1.1rem}
 .edition-pill{font:650 .8rem/1 var(--sans);letter-spacing:.02em;color:var(--blue-deep);background:#EFE5AE;border-radius:999px;padding:.55rem .85rem}
+.site-head__actions{display:flex;align-items:center;gap:.75rem}
+.lang-switch{display:inline-flex;align-items:center;justify-content:center;min-width:2.75rem;height:2.75rem;padding:0 .75rem;border:1.5px solid var(--blue);border-radius:8px;font:700 .9rem/1 var(--sans);letter-spacing:.05em;color:var(--blue-deep);text-decoration:none}
+.lang-switch:hover{background:var(--blue);color:var(--cream)}
 .site-head .btn{display:none}
-@media (min-width:960px){.site-head .btn{display:inline-flex}.site-head .edition-pill{display:none}}
+@media (min-width:960px){.site-head .btn{display:inline-flex}}
 
 /* ---------- book mockup ---------- */
 .book{--w:100%;--t:12px;perspective:1600px;width:var(--w);margin-inline:auto}
@@ -298,6 +325,7 @@ ul,ol{padding:0;list-style:none}
 /* footer */
 .site-foot{background:var(--blue-ink);color:#CFC7A6;padding-block:2.75rem calc(2.25rem + var(--bar-h));font-size:.88rem;line-height:1.55}
 .site-foot .wordmark{color:var(--cream)}
+.site-foot a{color:var(--gold-light)}
 .site-foot p{max-width:46rem;margin-top:.8rem}
 
 /* sticky order bar (mobile) */
@@ -316,8 +344,10 @@ ul,ol{padding:0;list-style:none}
 
 <header class="wrap site-head">
   <a class="wordmark" href="#top" aria-label="Business Academy, accueil">Business Academy</a>
-  <span class="edition-pill">Édition 2027</span>
-  <a class="btn btn--small" href="#" data-wa="header">Commander sur WhatsApp</a>
+  <div class="site-head__actions">
+    <a class="lang-switch" href="/en" data-lang-switch="en" hreflang="en" lang="en" aria-label="English version">EN</a>
+    <a class="btn btn--small" href="#" data-wa="header">Commander sur WhatsApp</a>
+  </div>
 </header>
 
 <main id="contenu">
@@ -339,7 +369,7 @@ ul,ol{padding:0;list-style:none}
         <span class="book__spine"></span>
         <span class="book__pages"></span>
         <div class="book__face">
-          <img src="assets/img/cover-540.webp" srcset="assets/img/cover-540.webp 540w, assets/img/cover-900.webp 900w" sizes="(min-width: 960px) 340px, 44vw" width="540" height="764" alt="Couverture du Recueil des opportunités d’études et de travail à l’international pour les Camerounais, édition 2027, Business Academy" fetchpriority="high">
+          <img src="/assets/img/cover-540.webp" srcset="/assets/img/cover-540.webp 540w, /assets/img/cover-900.webp 900w" sizes="(min-width: 960px) 340px, 44vw" width="540" height="764" alt="Couverture du Recueil des opportunités d’études et de travail à l’international pour les Camerounais, édition 2027, Business Academy" fetchpriority="high">
         </div>
       </div>
     </div>
@@ -373,8 +403,8 @@ ul,ol{padding:0;list-style:none}
   <div class="wrap story">
     <div>
       <div class="story__media">
-        <img class="story__main" src="assets/img/story-mireille.webp" width="760" height="950" loading="lazy" decoding="async" alt="Jeune diplômée assise sous un arbre devant un bâtiment universitaire, l’air pensif">
-        <img class="story__inset" src="assets/img/story-recherche.webp" width="760" height="507" loading="lazy" decoding="async" alt="Jeune femme qui fait des recherches sur son ordinateur et son téléphone">
+        <img class="story__main" src="/assets/img/story-mireille.webp" width="760" height="950" loading="lazy" decoding="async" alt="Jeune diplômée assise sous un arbre devant un bâtiment universitaire, l’air pensif">
+        <img class="story__inset" src="/assets/img/story-recherche.webp" width="760" height="507" loading="lazy" decoding="async" alt="Jeune femme qui fait des recherches sur son ordinateur et son téléphone">
       </div>
       <p class="note story__caption">Mireille est un personnage illustratif, inspiré de situations courantes. Ce n’est pas un témoignage client. Photos d’illustration.</p>
     </div>
@@ -400,22 +430,22 @@ ul,ol{padding:0;list-style:none}
     </div>
     <ul class="cats">
       <li class="cat">
-        <img src="assets/img/cat-bourses.webp" width="720" height="540" loading="lazy" decoding="async" alt="Deux jeunes diplômés en toge sur un campus universitaire">
+        <img src="/assets/img/cat-bourses.webp" width="720" height="540" loading="lazy" decoding="async" alt="Deux jeunes diplômés en toge sur un campus universitaire">
         <h3>Bourses d’études</h3>
         <p>Découvre des programmes de financement pour poursuivre tes études dans différents pays.</p>
       </li>
       <li class="cat">
-        <img src="assets/img/cat-stages.webp" width="720" height="539" loading="lazy" decoding="async" alt="Deux jeunes techniciens en casque de chantier consultent un document dans une salle technique">
+        <img src="/assets/img/cat-stages.webp" width="720" height="539" loading="lazy" decoding="async" alt="Deux jeunes techniciens en casque de chantier consultent un document dans une salle technique">
         <h3>Stages internationaux</h3>
         <p>Explore des possibilités de stages auprès d’institutions et d’organisations internationales.</p>
       </li>
       <li class="cat">
-        <img src="assets/img/cat-recherche.webp" width="720" height="539" loading="lazy" decoding="async" alt="Deux chercheurs en blouse blanche au travail dans un laboratoire">
+        <img src="/assets/img/cat-recherche.webp" width="720" height="539" loading="lazy" decoding="async" alt="Deux chercheurs en blouse blanche au travail dans un laboratoire">
         <h3>Recherche</h3>
         <p>Identifie des programmes de recherche et des possibilités de développement scientifique.</p>
       </li>
       <li class="cat">
-        <img src="assets/img/cat-carrieres.webp" width="720" height="539" loading="lazy" decoding="async" alt="Deux jeunes professionnels travaillent sur un ordinateur portable dans un bureau">
+        <img src="/assets/img/cat-carrieres.webp" width="720" height="539" loading="lazy" decoding="async" alt="Deux jeunes professionnels travaillent sur un ordinateur portable dans un bureau">
         <h3>Carrières internationales</h3>
         <p>Découvre des opportunités professionnelles correspondant à tes qualifications.</p>
       </li>
@@ -487,19 +517,19 @@ ul,ol{padding:0;list-style:none}
     </div>
     <ul class="profiles">
       <li class="profile">
-        <img src="assets/img/profil-etudiant.webp" width="360" height="360" loading="lazy" decoding="async" alt="Étudiante qui travaille en bibliothèque">
+        <img src="/assets/img/profil-etudiant.webp" width="360" height="360" loading="lazy" decoding="async" alt="Étudiante qui travaille en bibliothèque">
         <div><h3>Tu es étudiant</h3><p>Tu souhaites poursuivre tes études à l’étranger et tu recherches des possibilités de financement.</p></div>
       </li>
       <li class="profile">
-        <img src="assets/img/profil-diplome.webp" width="360" height="360" loading="lazy" decoding="async" alt="Jeune diplômée souriante en toge, son diplôme à la main">
+        <img src="/assets/img/profil-diplome.webp" width="360" height="360" loading="lazy" decoding="async" alt="Jeune diplômée souriante en toge, son diplôme à la main">
         <div><h3>Tu es jeune diplômé</h3><p>Tu recherches un stage, une expérience internationale ou un programme professionnel.</p></div>
       </li>
       <li class="profile">
-        <img src="assets/img/profil-scientifique.webp" width="360" height="360" loading="lazy" decoding="async" alt="Chercheuse en blouse blanche dans un laboratoire">
+        <img src="/assets/img/profil-scientifique.webp" width="360" height="360" loading="lazy" decoding="async" alt="Chercheuse en blouse blanche dans un laboratoire">
         <div><h3>Tu es dans un domaine scientifique</h3><p>Tu recherches des programmes de recherche, des formations avancées ou des opportunités académiques.</p></div>
       </li>
       <li class="profile">
-        <img src="assets/img/profil-pro.webp" width="360" height="360" loading="lazy" decoding="async" alt="Jeune professionnelle en tailleur au bureau">
+        <img src="/assets/img/profil-pro.webp" width="360" height="360" loading="lazy" decoding="async" alt="Jeune professionnelle en tailleur au bureau">
         <div><h3>Tu es jeune professionnel</h3><p>Tu souhaites découvrir des possibilités de carrière à l’international.</p></div>
       </li>
     </ul>
@@ -517,12 +547,12 @@ ul,ol{padding:0;list-style:none}
     </div>
     <div class="viewer" data-viewer>
       <div class="viewer__track" tabindex="0" role="region" aria-label="Pages du recueil, défilement horizontal">
-        <figure class="viewer__page"><div class="viewer__sheet"><img src="assets/img/page-001.webp" width="820" height="1160" loading="lazy" decoding="async" alt="Page 1 : couverture du recueil"></div><figcaption><b>La couverture</b>Page 1</figcaption></figure>
-        <figure class="viewer__page"><div class="viewer__sheet"><img src="assets/img/page-074.webp" width="820" height="1160" loading="lazy" decoding="async" alt="Page 74 : fiche Türkiye Scholarships"></div><figcaption><b>Une fiche bourse : Türkiye Scholarships</b>Page 74</figcaption></figure>
-        <figure class="viewer__page"><div class="viewer__sheet"><img src="assets/img/page-029.webp" width="820" height="1160" loading="lazy" decoding="async" alt="Page 29 : fiche CERN Summer Student Programme"></div><figcaption><b>Une fiche stage : CERN Summer Student</b>Page 29</figcaption></figure>
-        <figure class="viewer__page"><div class="viewer__sheet"><img src="assets/img/page-112.webp" width="820" height="1160" loading="lazy" decoding="async" alt="Page 112 : fiche bourses de recherche de l’Université de Melbourne"></div><figcaption><b>Une fiche recherche : Université de Melbourne</b>Page 112</figcaption></figure>
-        <figure class="viewer__page"><div class="viewer__sheet"><img src="assets/img/page-059.webp" width="820" height="1160" loading="lazy" decoding="async" alt="Page 59 : préparer sa candidature au programme Perimeter Scholars International"></div><figcaption><b>La suite d’une fiche : démarches et pièces à réunir</b>Page 59</figcaption></figure>
-        <figure class="viewer__page"><div class="viewer__sheet"><img src="assets/img/page-013.webp" width="820" height="1160" loading="lazy" decoding="async" alt="Page 13 : éligibilité et calendrier"></div><figcaption><b>Comprendre l’éligibilité et le calendrier</b>Page 13</figcaption></figure>
+        <figure class="viewer__page"><div class="viewer__sheet"><img src="/assets/img/page-001.webp" width="820" height="1160" loading="lazy" decoding="async" alt="Page 1 : couverture du recueil"></div><figcaption><b>La couverture</b>Page 1</figcaption></figure>
+        <figure class="viewer__page"><div class="viewer__sheet"><img src="/assets/img/page-074.webp" width="820" height="1160" loading="lazy" decoding="async" alt="Page 74 : fiche Türkiye Scholarships"></div><figcaption><b>Une fiche bourse : Türkiye Scholarships</b>Page 74</figcaption></figure>
+        <figure class="viewer__page"><div class="viewer__sheet"><img src="/assets/img/page-029.webp" width="820" height="1160" loading="lazy" decoding="async" alt="Page 29 : fiche CERN Summer Student Programme"></div><figcaption><b>Une fiche stage : CERN Summer Student</b>Page 29</figcaption></figure>
+        <figure class="viewer__page"><div class="viewer__sheet"><img src="/assets/img/page-112.webp" width="820" height="1160" loading="lazy" decoding="async" alt="Page 112 : fiche bourses de recherche de l’Université de Melbourne"></div><figcaption><b>Une fiche recherche : Université de Melbourne</b>Page 112</figcaption></figure>
+        <figure class="viewer__page"><div class="viewer__sheet"><img src="/assets/img/page-059.webp" width="820" height="1160" loading="lazy" decoding="async" alt="Page 59 : préparer sa candidature au programme Perimeter Scholars International"></div><figcaption><b>La suite d’une fiche : démarches et pièces à réunir</b>Page 59</figcaption></figure>
+        <figure class="viewer__page"><div class="viewer__sheet"><img src="/assets/img/page-013.webp" width="820" height="1160" loading="lazy" decoding="async" alt="Page 13 : éligibilité et calendrier"></div><figcaption><b>Comprendre l’éligibilité et le calendrier</b>Page 13</figcaption></figure>
       </div>
       <div class="viewer__nav">
         <button class="viewer__btn" type="button" data-dir="-1" aria-label="Pages précédentes">Précédent</button>
@@ -602,7 +632,7 @@ ul,ol{padding:0;list-style:none}
           <span class="book__back"></span>
           <span class="book__spine"></span>
           <span class="book__pages"></span>
-          <div class="book__face"><img src="assets/img/cover-540.webp" srcset="assets/img/cover-540.webp 540w, assets/img/cover-900.webp 900w" sizes="(min-width: 960px) 352px, 62vw" width="540" height="764" loading="lazy" decoding="async" alt="Couverture du recueil, édition 2027"></div>
+          <div class="book__face"><img src="/assets/img/cover-540.webp" srcset="/assets/img/cover-540.webp 540w, /assets/img/cover-900.webp 900w" sizes="(min-width: 960px) 352px, 62vw" width="540" height="764" loading="lazy" decoding="async" alt="Couverture du recueil, édition 2027"></div>
         </div>
       </div>
     </div>
@@ -667,7 +697,7 @@ ul,ol{padding:0;list-style:none}
           <span class="book__back"></span>
           <span class="book__spine"></span>
           <span class="book__pages"></span>
-          <div class="book__face"><img src="assets/img/cover-540.webp" width="540" height="764" loading="lazy" decoding="async" alt="Couverture du recueil, édition 2027"></div>
+          <div class="book__face"><img src="/assets/img/cover-540.webp" width="540" height="764" loading="lazy" decoding="async" alt="Couverture du recueil, édition 2027"></div>
         </div>
       </div>
     </div>
@@ -700,6 +730,7 @@ ul,ol{padding:0;list-style:none}
     <span class="wordmark">Business Academy</span>
     <p>Le recueil est un ouvrage d’information. Il ne garantit ni l’obtention d’une bourse, ni un emploi, ni un visa, ni un voyage&nbsp;: la sélection appartient aux organismes responsables de chaque programme, qui ne sont pas partenaires de Business Academy.</p>
     <p>Aucun paiement n’est effectué sur ce site. Les commandes se font uniquement sur le WhatsApp Business officiel de Business Academy. Photos d’illustration&nbsp;; l’histoire de Mireille est un récit illustratif.</p>
+    <p><a class="foot-lang" href="/en" data-lang-switch="en" hreflang="en" lang="en">English version</a></p>
     <p>© <span data-year>2026</span> Business Academy</p>
   </div>
 </footer>
@@ -709,7 +740,7 @@ ul,ol{padding:0;list-style:none}
   <a class="btn" href="#" data-wa="barre-mobile" tabindex="-1">Commander</a>
 </div>
 
-<script src="config.js" defer></script>
-<script src="assets/app.js" defer></script>
+<script src="/config.js" defer></script>
+<script src="/assets/app.js" defer></script>
 </body>
 </html>

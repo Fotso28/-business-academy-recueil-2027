@@ -5,8 +5,24 @@
 (function () {
   'use strict';
 
+  /* La page française redirige vers /en : on n'envoie rien depuis la page quittée. */
+  if (window.__BA_REDIRECT) return;
+
   var C = window.BA_CONFIG || {};
-  var PRODUCT = C.PRODUCT || { id: 'recueil-opportunites-2027', name: 'Recueil 2027', price: 2900, currency: 'XAF' };
+  var LANG = String(document.documentElement.lang || 'fr').slice(0, 2).toLowerCase() === 'en' ? 'en' : 'fr';
+  var EN = LANG === 'en';
+  var BASE = C.PRODUCT || { id: 'recueil-opportunites-2027', name: 'Recueil 2027', price: 2900, currency: 'XAF' };
+  var PRODUCT = { id: BASE.id, name: (EN && BASE.name_en) ? BASE.name_en : BASE.name, price: BASE.price, currency: BASE.currency };
+
+  /* Sélecteur de langue : garde les UTM et mémorise le choix. */
+  document.querySelectorAll('[data-lang-switch]').forEach(function (a) {
+    var target = a.getAttribute('data-lang-switch');
+    var params = new URLSearchParams(window.location.search);
+    params.delete('lang');
+    var qs = params.toString();
+    a.setAttribute('href', a.getAttribute('href') + (qs ? '?' + qs : ''));
+    a.addEventListener('click', function () { try { window.localStorage.setItem('ba_lang', target); } catch (e) { /* stockage indisponible */ } });
+  });
 
   /* ---------- storage (peut être indisponible) ---------- */
   function store(key, value) {
@@ -45,10 +61,11 @@
   }
 
   function buildMessage() {
-    var msg = C.WHATSAPP_MESSAGE || 'Bonjour Business Academy ! Je souhaite commander le recueil – Édition 2027.';
+    var msg = (EN && C.WHATSAPP_MESSAGE_EN) ? C.WHATSAPP_MESSAGE_EN
+      : (C.WHATSAPP_MESSAGE || 'Bonjour Business Academy ! Je souhaite commander le recueil – Édition 2027.');
     if (C.APPEND_REF_TO_MESSAGE && (attribution.utm_source || attribution.utm_campaign)) {
       var ref = [attribution.utm_source, attribution.utm_campaign, attribution.utm_content].filter(Boolean).join(' / ');
-      msg += '\n\n(Réf. : ' + ref + ')';
+      msg += '\n\n(' + (EN ? 'Ref: ' : 'Réf. : ') + ref + ')';
     }
     return msg;
   }
@@ -103,7 +120,7 @@
 
   function track(name, data) {
     var id = eventId(name);
-    var payload = Object.assign({}, data || {});
+    var payload = Object.assign({ lang: LANG }, data || {});
     UTM_KEYS.forEach(function (k) { if (attribution[k] && k !== 'fbclid') payload[k] = attribution[k]; });
 
     if (pixelOn && window.fbq) {
@@ -218,7 +235,7 @@
     var update = function () {
       var vis = visiblePages();
       var a = vis[0] + 1, b = vis[vis.length - 1] + 1;
-      count.textContent = (a === b ? 'Page ' + a : 'Pages ' + a + '–' + b) + ' sur ' + total;
+      count.textContent = (a === b ? 'Page ' + a : 'Pages ' + a + '–' + b) + (EN ? ' of ' : ' sur ') + total;
       prev.disabled = track_.scrollLeft <= 2;
       next.disabled = track_.scrollLeft >= maxScroll() - 2;
     };
@@ -262,7 +279,8 @@
     });
     box.hidden = false;
     var intro = document.querySelector('[data-testimonials-intro]');
-    if (intro) intro.textContent = 'Ce que disent nos lecteurs, avec leur accord. Et ce que tu peux vérifier par toi-même.';
+    if (intro) intro.textContent = EN ? 'What our readers say, with their consent. And what you can check for yourself.'
+      : 'Ce que disent nos lecteurs, avec leur accord. Et ce que tu peux vérifier par toi-même.';
   }
 
   /* ---------- Année ---------- */
