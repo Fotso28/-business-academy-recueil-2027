@@ -14,7 +14,7 @@ window.BA_CONFIG = {
   WHATSAPP_MESSAGE:
     "Bonjour Business Academy ! 👋\n\n" +
     "Je souhaite commander le recueil « Opportunités d'études et de travail à l'international – Édition 2027 ».\n\n" +
-    "J'ai découvert votre offre promotionnelle à 4 900 FCFA au lieu de 22 000 FCFA.\n\n" +
+    "J'ai découvert votre offre promotionnelle à 2 900 FCFA au lieu de 22 000 FCFA.\n\n" +
     "Pouvez-vous m'indiquer les modalités de paiement et de réception du recueil ?",
 
   /* Ajoute au message une ligne « Réf. : source / campagne » quand le visiteur
@@ -36,7 +36,7 @@ window.BA_CONFIG = {
   PRODUCT: {
     id: "recueil-opportunites-2027",
     name: "Recueil des opportunités d'études et de travail à l'international – Édition 2027",
-    price: 4900,
+    price: 2900,
     currency: "XAF"
   },
 

@@ -6,7 +6,7 @@
   'use strict';
 
   var C = window.BA_CONFIG || {};
-  var PRODUCT = C.PRODUCT || { id: 'recueil-opportunites-2027', name: 'Recueil 2027', price: 4900, currency: 'XAF' };
+  var PRODUCT = C.PRODUCT || { id: 'recueil-opportunites-2027', name: 'Recueil 2027', price: 2900, currency: 'XAF' };
 
   /* ---------- storage (peut être indisponible) ---------- */
   function store(key, value) {
