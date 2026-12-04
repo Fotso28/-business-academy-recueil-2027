@@ -23,7 +23,7 @@ PAIRS = [
      'content="66 international study and work opportunities for Cameroonian applicants – 2027 Edition"', 1),
     ('content="Bourses, stages, recherche et carrières : 66 programmes documentés, avec conditions d’éligibilité et sources officielles. 2 900 FCFA."',
      'content="Scholarships, internships, research and careers: 66 documented programmes, with eligibility criteria and official sources. 2,900 FCFA."', 1),
-    (f'{SITE}/assets/img/og-image-2900.jpg', f'{SITE}/assets/img/og-image-en.jpg', 1),
+    (f'{SITE}/assets/img/og-image-fr-v3.jpg', f'{SITE}/assets/img/og-image-en-v2.jpg', 1),
     (f'<meta property="og:url" content="{SITE}/">', f'<meta property="og:url" content="{SITE}/en">', 1),
     (f'<link rel="canonical" href="{SITE}/">', f'<link rel="canonical" href="{SITE}/en">', 1),
 
@@ -44,11 +44,15 @@ PAIRS = [
     ('alt="Couverture du Recueil des opportunités d’études et de travail à l’international pour les Camerounais, édition 2027, Business Academy"',
      'alt="Cover of the collection of international study and work opportunities for Cameroonians, 2027 edition, Business Academy (in French)"', 1),
     ('<span class="price__offer">Offre spéciale édition 2027</span>', '<span class="price__offer">2027 edition special offer</span>', 2),
-    ('Prix de référence <del>22&#8239;000&nbsp;FCFA</del>', 'Reference price <del>22,000&nbsp;FCFA</del>', 4),
-    ('Tu économises 19&#8239;100&nbsp;FCFA', 'You save 19,100&nbsp;FCFA', 1),
+    ('Prix de référence <del>10&#8239;000&nbsp;FCFA</del>', 'Reference price <del>10,000&nbsp;FCFA</del>', 4),
+    ('Tu économises 7&#8239;100&nbsp;FCFA', 'You save 7,100&nbsp;FCFA', 1),
     ('Découvrir les 66 opportunités', 'Discover the 66 opportunities', 1),
     ('<span>Commande et renseignements directement sur WhatsApp.</span>', '<span>Order and ask your questions directly on WhatsApp.</span>', 1),
     ('<strong>Recueil numérique – Édition 2027</strong>', '<strong>Digital collection – 2027 Edition, written in French</strong>', 1),
+
+    # --- deadline countdown ---
+    ('<p class="deadline__intro" id="deadline-title">Prochaine date limite parmi les programmes du recueil</p>',
+     '<p class="deadline__intro" id="deadline-title">Next deadline among the programmes in the collection</p>', 1),
 
     # --- story ---
     ('alt="Jeune diplômée assise sous un arbre devant un bâtiment universitaire, l’air pensif"',
@@ -212,7 +216,7 @@ PAIRS = [
     ('<li>Opportunités de carrière</li>', '<li>Career opportunities</li>', 1),
     ('<li>Informations sur les conditions d’éligibilité</li>', '<li>Information on eligibility criteria</li>', 1),
     ('<li>Sources et liens utiles</li>', '<li>Sources and useful links</li>', 1),
-    ('Économie&nbsp;: 19&#8239;100&nbsp;FCFA', 'You save 19,100&nbsp;FCFA', 1),
+    ('Économie&nbsp;: 7&#8239;100&nbsp;FCFA', 'You save 7,100&nbsp;FCFA', 1),
     ('Commander à 2&#8239;900&nbsp;FCFA', 'Order for 2,900&nbsp;FCFA', 1),
     ('WhatsApp s’ouvre avec ton message de commande déjà rédigé.', 'WhatsApp opens with your order message already written. The collection is in French.', 1),
     ('<h3>Comment se passe la commande</h3>', '<h3>How ordering works</h3>', 1),

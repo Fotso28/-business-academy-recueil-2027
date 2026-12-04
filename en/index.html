@@ -12,7 +12,7 @@
 <meta property="og:site_name" content="Business Academy">
 <meta property="og:title" content="66 international study and work opportunities for Cameroonian applicants – 2027 Edition">
 <meta property="og:description" content="Scholarships, internships, research and careers: 66 documented programmes, with eligibility criteria and official sources. 2,900 FCFA.">
-<meta property="og:image" content="https://business-academy-recueil-2027.vercel.app/assets/img/og-image-en.jpg">
+<meta property="og:image" content="https://business-academy-recueil-2027.vercel.app/assets/img/og-image-en-v2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://business-academy-recueil-2027.vercel.app/en">
@@ -308,6 +308,19 @@ ul,ol{padding:0;list-style:none}
 .site-foot a{color:var(--gold-light)}
 .site-foot p{max-width:46rem;margin-top:.8rem}
 
+/* deadline countdown (real programme deadlines) */
+[hidden]{display:none!important}
+.deadline-band{background:var(--blue-deep);color:#F4EFD9;padding-block:1.35rem}
+.deadline{display:grid;gap:.9rem;align-items:center}
+.deadline__intro{font-size:.85rem;line-height:1.4;color:#CFC7A6}
+.deadline__name{margin-top:.2rem;font:600 1.15rem/1.3 var(--serif);color:#fff}
+.deadline__date{margin-top:.15rem;font-size:.88rem;line-height:1.4;color:#CFC7A6}
+.deadline__timer{display:flex;gap:.5rem}
+.deadline__timer .u{flex:1 1 0;min-width:3.6rem;max-width:5rem;padding:.55rem .3rem;border:1px solid rgba(226,200,120,.5);border-radius:8px;text-align:center}
+.deadline__timer b{display:block;font:800 1.55rem/1 var(--sans);font-variant-numeric:tabular-nums;color:var(--gold-light)}
+.deadline__timer i{display:block;margin-top:.3rem;font-style:normal;font-size:.72rem;color:#CFC7A6}
+@media (min-width:900px){.deadline{grid-template-columns:minmax(0,1fr) auto;gap:2.5rem}.deadline__timer .u{min-width:4.5rem}}
+
 /* sticky order bar (mobile) */
 .orderbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.65rem var(--gutter) calc(.65rem + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid var(--line);box-shadow:0 -10px 24px -16px rgba(7,29,59,.4);transform:translateY(110%);transition:transform .25s ease}
 .orderbar.is-visible{transform:none}
@@ -358,11 +371,11 @@ ul,ol{padding:0;list-style:none}
   <div class="hero__deal price">
     <div>
       <span class="price__offer">2027 edition special offer</span>
-      <p class="price__ref">Reference price <del>22,000&nbsp;FCFA</del></p>
+      <p class="price__ref">Reference price <del>10,000&nbsp;FCFA</del></p>
     </div>
     <div>
       <p class="price__now">2,900<small>FCFA</small></p>
-      <p class="price__save">You save 19,100&nbsp;FCFA</p>
+      <p class="price__save">You save 7,100&nbsp;FCFA</p>
     </div>
   </div>
 
@@ -375,6 +388,18 @@ ul,ol{padding:0;list-style:none}
   <div class="hero__micro note">
     <span>Order and ask your questions directly on WhatsApp.</span>
     <strong>Digital collection – 2027 Edition, written in French</strong>
+  </div>
+</section>
+
+<!-- COMPTE À REBOURS : vraies dates limites des programmes (config.js > DEADLINES) -->
+<section class="deadline-band" data-deadline hidden aria-labelledby="deadline-title">
+  <div class="wrap deadline">
+    <div>
+      <p class="deadline__intro" id="deadline-title">Next deadline among the programmes in the collection</p>
+      <p class="deadline__name" data-deadline-name></p>
+      <p class="deadline__date" data-deadline-date></p>
+    </div>
+    <p class="deadline__timer" role="timer" data-deadline-timer></p>
   </div>
 </section>
 
@@ -629,9 +654,9 @@ ul,ol{padding:0;list-style:none}
       </ul>
       <div class="offer__price price">
         <span class="price__offer">2027 edition special offer</span>
-        <p class="price__ref">Reference price <del>22,000&nbsp;FCFA</del></p>
+        <p class="price__ref">Reference price <del>10,000&nbsp;FCFA</del></p>
         <p class="price__now">2,900<small>FCFA</small></p>
-        <p class="price__save">You save 19,100&nbsp;FCFA</p>
+        <p class="price__save">You save 7,100&nbsp;FCFA</p>
         <a class="btn btn--gold btn--block" href="#" data-wa="offre" data-primary-cta>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3.2c-5 0-9 3.5-9 7.9 0 2.3 1.1 4.4 2.9 5.8L5.1 20.8l4.3-2.1c.8.2 1.7.3 2.6.3 5 0 9-3.5 9-7.9S17 3.2 12 3.2Z"/></svg>
           Order for 2,900&nbsp;FCFA
@@ -688,7 +713,7 @@ ul,ol{padding:0;list-style:none}
       <div class="final__deal price">
         <div>
           <p class="price__ref" style="margin-bottom:.35rem">66 documented programmes</p>
-          <p class="price__ref">Reference price <del>22,000&nbsp;FCFA</del></p>
+          <p class="price__ref">Reference price <del>10,000&nbsp;FCFA</del></p>
         </div>
         <p class="price__now">2,900<small>FCFA</small></p>
       </div>
@@ -717,7 +742,7 @@ ul,ol{padding:0;list-style:none}
 </footer>
 
 <div class="orderbar" data-orderbar aria-hidden="true">
-  <p class="orderbar__label">2027 Collection – 2,900&nbsp;FCFA<span>Reference price <del>22,000&nbsp;FCFA</del></span></p>
+  <p class="orderbar__label">2027 Collection – 2,900&nbsp;FCFA<span>Reference price <del>10,000&nbsp;FCFA</del></span></p>
   <a class="btn" href="#" data-wa="barre-mobile" tabindex="-1">Order</a>
 </div>
 

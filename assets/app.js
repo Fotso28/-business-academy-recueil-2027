@@ -255,6 +255,43 @@
     update();
   }
 
+  /* ---------- Compte à rebours : vraies dates limites des programmes ---------- */
+  var dlBox = document.querySelector('[data-deadline]');
+  var deadlines = Array.isArray(C.DEADLINES) ? C.DEADLINES : [];
+  if (dlBox && deadlines.length) {
+    var units = EN ? ['days', 'hrs', 'min', 'sec'] : ['jours', 'heures', 'min', 's'];
+    var timerEl = dlBox.querySelector('[data-deadline-timer]');
+    var nameEl = dlBox.querySelector('[data-deadline-name]');
+    var dateEl = dlBox.querySelector('[data-deadline-date]');
+    timerEl.innerHTML = units.map(function (u) { return '<span class="u"><b>00</b><i>' + u + '</i></span>'; }).join('');
+    var cells = timerEl.querySelectorAll('b');
+    var current = null;
+    var interval = null;
+    var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+    var pick = function (now) {
+      for (var i = 0; i < deadlines.length; i++) {
+        var t = Date.parse(deadlines[i].end);
+        if (!isNaN(t) && t > now) return { d: deadlines[i], t: t };
+      }
+      return null;
+    };
+    var tick = function () {
+      var now = Date.now();
+      if (!current || current.t <= now) {
+        current = pick(now);
+        if (!current) { dlBox.hidden = true; if (interval) clearInterval(interval); return; }
+        nameEl.textContent = EN ? (current.d.en || current.d.fr) : current.d.fr;
+        dateEl.textContent = EN ? (current.d.date_en || current.d.date_fr || '') : (current.d.date_fr || '');
+        dlBox.hidden = false;
+      }
+      var s = Math.max(0, Math.floor((current.t - now) / 1000));
+      var vals = [Math.floor(s / 86400), Math.floor((s % 86400) / 3600), Math.floor((s % 3600) / 60), s % 60];
+      for (var k = 0; k < 4; k++) cells[k].textContent = k === 0 ? String(vals[k]) : pad(vals[k]);
+    };
+    tick();
+    interval = setInterval(tick, 1000);
+  }
+
   /* ---------- Témoignages authentiques (config) ---------- */
   var list = Array.isArray(C.TESTIMONIALS) ? C.TESTIMONIALS.filter(function (t) { return t && t.texte && t.prenom; }) : [];
   var box = document.querySelector('[data-testimonials]');
